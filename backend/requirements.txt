@@ -1,6 +1,9 @@
 fastapi>=0.100.0
 uvicorn>=0.20.0
-sievelib>=1.4.0
+# Capped: 1.6.0 changed the lexer/parser behaviour the transform and its
+# tests rely on (5 failures on 1.6.0 and 1.7.0; 1.5.0 is clean). Lift the cap
+# only with those tests green.
+sievelib>=1.4.0,<1.6
 # The IMAP grammar and the modified-UTF-7 codec, used by imap_store's LIST
 # parser. BSD-3, and no runtime dependencies of its own. imaplib stays the
 # transport; this is a parser, not a client.
